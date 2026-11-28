@@ -4,7 +4,7 @@ import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { Mpu6050 } from '../../src/index.js';
 import { gravity, fifo } from './imu.js';
-import { onlyWith, sclFor, openBus } from './bench.js';
+import { onlyWith, sclFor, openBus, addressOf } from './bench.js';
 
 const SCL_HZ = 400000; // the MPU-6050's fast mode, its rated top
 const SETTLED_MS = 300; // long after any start-up
@@ -14,7 +14,7 @@ describe('mpu6050 (board)', onlyWith(Mpu6050), () => {
   let bus, mpu;
   before(async () => {
     bus = await openBus(sclFor(SCL_HZ));
-    mpu = new Mpu6050(bus);
+    mpu = new Mpu6050(bus, addressOf(Mpu6050)); // 0x68, or 0x69 with AD0 high
   });
 
   after(async () => {
