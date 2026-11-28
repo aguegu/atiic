@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1007" width="1200" height="1007" font-family="Helvetica, Arial, sans-serif">
-  <title>Adafruit MCP2221A breakout (USB to I2C / UART / GPIO)</title>
+  <title>MCP2221A breakout (USB to I2C / UART / GPIO)</title>
   <rect width="1200" height="1007" fill="#ffffff"/>
-  <text x="600.0" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Adafruit MCP2221A breakout (USB to I2C / UART / GPIO)</text>
+  <text x="600.0" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">MCP2221A breakout (USB to I2C / UART / GPIO)</text>
   <text x="600.0" y="62" text-anchor="middle" font-size="13" fill="#555">Top view, USB-C down, to scale (the board 17.8 x 25.4 mm). Both 6-pin rows, each pin's job; atiic and i2c.ninja use its I2C.</text>
   <rect x="446.203" y="150" width="307.59400000000005" height="439.42" rx="24.22" fill="#202226" stroke="#0b0c0e" stroke-width="2"/>
   <circle cx="490.145" cy="193.942" r="39.79" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="490.145" cy="193.942" r="21.625" fill="#ffffff" stroke="#9c7f2f"/>
@@ -153,7 +153,7 @@
   <rect x="494" y="672.1" width="18" height="18" rx="9" fill="#fef3c7" stroke="#d6a738"/>
   <text x="518" y="685.1" font-size="12" fill="#374151">reset</text>
   <text x="40" y="721.1" font-size="14" font-weight="bold" fill="#222">Vlogic, SJ1 on the back: the chip's supply, so the I2C's level</text>
-  <text x="40" y="745.1" font-size="12" fill="#374151"><tspan font-weight="bold">3:</tspan> VCC 3.3 V, from the AP2112-3.3 off USB's 5 V: SDA, SCL and STEMMA QT's V+ at 3.3 V (as sold: "3V power and logic", Adafruit)</text>
+  <text x="40" y="745.1" font-size="12" fill="#374151"><tspan font-weight="bold">3:</tspan> VCC 3.3 V, from the AP2112-3.3 off USB's 5 V: SDA, SCL and STEMMA QT's V+ at 3.3 V (as sold: "3V power and logic")</text>
   <text x="40" y="765.1" font-size="12" fill="#374151"><tspan font-weight="bold">5:</tspan> VCC from USB's 5 V: the chip, the pull-ups and STEMMA QT's V+ at 5 V (not for 3.3 V-only modules: the MPU-6050's 3.3 V side)</text>
   <text x="40" y="809.1" font-size="12" fill="#374151">• One I2C bus on the row's SDA, SCL and the STEMMA QT socket, pulled up 5.1 kΩ to VCC (R1: two of its four; the other two are USB-C's CC).</text>
   <text x="40" y="829.1" font-size="12" fill="#374151">• The chip runs each transfer itself, SCL 46.5 to 400 kHz; every command a 64-byte HID report, about 2 ms a round trip (atiic docs/mcp2221.md).</text>
