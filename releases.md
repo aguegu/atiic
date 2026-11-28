@@ -1,5 +1,27 @@
 # Releases
 
+## 1.8.18
+
+- **`Bmp280`, Bosch's BMP280 barometer** (the user: "write the BMP280
+  driver in atiic", from their pre-1.0 driver, 0.5.1's `bme280.js`): at
+  0x76 or 0x77, known by its chip ID 0x58 (0x56, 0x57 its samples; the
+  BME280's 0x60 refused: a BME280 board to test it on first). Registers and
+  Bosch's integer compensation as Zephyr's bme280 driver has them (it
+  serves the BMP280 too; no BMP280 datasheet here): a soft reset, the
+  calibration copy awaited (status im_update), dig_T1..P9 from 88h; one
+  measurement a call in forced mode, status measuring awaited, oversampling
+  1-16 times each (2 and 16 by default); temperature in 32-bit integers,
+  pressure in 64 (BigInt). 0.5.1's driver built its pressure ADC from the
+  burst's bytes 0, 2 and 3: 0, 1 and 2 now. The IIR filter and normal mode
+  left out (not offered without their encodings from a source). Host tests
+  on Bosch's worked example: 25.08 C and t_fine 128422 as Bosch gives them,
+  the pressure as Zephyr's C computes it, compiled and run on the same
+  inputs (Q24.8 25767233, 100653.254 Pa; Bosch's double formula 100653.258).
+  On r8845's dart, a GY-91 module (sold as MPU-9250 + BMP280: an MPU-6500
+  on it, WHO_AM_I 0x70, no magnetometer): 1025.3 hPa, 22.6 C, a still
+  room's spread 1.6 Pa at x16, x1/x4/x16 within 0.04 hPa. Host tests (344 in
+  all); board test 3/3, twice.
+
 ## 1.8.17
 
 - README: a "See it live" note near the top: i2c.ninja runs these drivers

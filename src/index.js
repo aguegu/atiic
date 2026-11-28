@@ -23,6 +23,7 @@ import Tcs34725 from './devices/tcs34725.js';
 import Vl6180x from './devices/vl6180x.js';
 import Max30100 from './devices/max30100.js';
 import Spl06 from './devices/spl06.js';
+import Bmp280 from './devices/bmp280.js';
 import Vl53l1x from './devices/vl53l1x.js';
 import Mlx90614 from './devices/mlx90614.js';
 import Aht21 from './devices/aht21.js';
@@ -68,6 +69,7 @@ export {
   Vl6180x,
   Max30100,
   Spl06,
+  Bmp280,
   Vl53l1x,
   Mlx90614,
   Aht21,

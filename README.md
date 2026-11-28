@@ -60,6 +60,7 @@ listed in [docs/datasheets.md](docs/datasheets.md).
 | ams AS7341 | `As7341` | 11-channel spectrum: eight visible bands (415-680 nm), Clear, NIR; gain, integration | I2C 0x39 |
 | Lite-On AP3216C | `Ap3216c` | ambient light (four ranges, a level more than exact lux), proximity by its IR LED, IR | I2C 0x1E |
 | Goertek SPL06-001 | `Spl06` | barometric pressure (300-1100 hPa), temperature | I2C 0x77/0x76 |
+| Bosch BMP280 | `Bmp280` | barometric pressure (300-1100 hPa), temperature; one forced measurement a call | I2C 0x76/0x77 |
 | ASAIR (Aosong) AGR12 / AGN12 / AGP12, I2C version (C) | `Agr12` | gauge pressure, kPa (0-40 to 0-1000 kPa, vacuum, +/-40/100 kPa); not looked for: name it | I2C 0x50, 30 kHz at most |
 | ASAIR (Aosong) AGS2602 | `Ags2602` | TVOC, ppb (0-30000 ppb), the sensing film's resistance; 5 V supply, 2 s per reading, 120 s warm-up | I2C 0x1A, 100 kHz at most |
 | Aosong AHT21B / AHT30 / AHT20 | `Aht21` | relative humidity, temperature (one protocol, not told apart) | I2C 0x38 |
@@ -107,6 +108,7 @@ has had it. Addresses in **bold** are the ones board-tested.
 | SHT20 | **0x40** | fixed | 0x40 |
 | SHT3x | **0x44**, 0x45 | ADDR pin (low: 0x44; never floating) | 0x44 |
 | SPL06 | **0x77**, 0x76 | SDO pin (to GND: 0x76) | 0x77 |
+| BMP280 | **0x76**, 0x77 | SDO pin (high: 0x77) | 0x76 (a GY-91 beside an MPU-6500) |
 | AHT21B / AHT30 / AHT20 | **0x38** | fixed | 0x38 |
 | MAX30100 | **0x57** | fixed | 0x57 |
 | SGP30 | **0x58** | fixed | 0x58 |
