@@ -69,6 +69,42 @@ describe('bmp280 (host)', () => {
     assert.equal(r.pressure * 256, 25767233);
   });
 
+  it('normal mode: the standby (config) written asleep, then ctrl_meas normal; measure() only reads', async () => {
+    const f = new FakeBmp();
+    const s = new Bmp280(f);
+    await s.init({ pressure: 1, temperature: 1, mode: 'normal', standbyMs: 62.5 });
+    assert.deepEqual(f.writes, [[0xe0, 0xb6], [0xf5, 1 << 5], [0xf4, (1 << 5) | (1 << 2) | 3]]);
+    f.writes.length = 0;
+    const r = await s.measure();
+    assert.deepEqual(f.writes, []);
+    assert.equal(r.pressure * 256, 25767233);
+    await s.sleep();
+    assert.deepEqual(f.writes, [[0xf4, (1 << 5) | (1 << 2)]]);
+  });
+
+  it('periodMs in normal mode: Table 14\'s rates (Table 13\'s times plus the standby)', async () => {
+    // Table 14 (typical ODR, Hz), its 0.5, 62.5 and 4000 ms columns, by Table 13's five settings
+    const TABLE_14 = [
+      [{ pressure: 1, temperature: 1 }, 166.67, 14.71, 0.25],
+      [{ pressure: 2, temperature: 1 }, 125.0, 14.29, 0.25],
+      [{ pressure: 4, temperature: 1 }, 83.33, 13.51, 0.25],
+      [{ pressure: 8, temperature: 1 }, 50.0, 12.2, 0.25],
+      [{ pressure: 16, temperature: 2 }, 26.32, 10.0, 0.25],
+    ];
+    for (const [o, ...hz] of TABLE_14) {
+      for (const [i, standbyMs] of [0.5, 62.5, 4000].entries()) {
+        const s = new Bmp280(new FakeBmp());
+        await s.init({ ...o, mode: 'normal', standbyMs });
+        assert.equal(Math.round(100000 / s.periodMs) / 100, hz[i], `${JSON.stringify(o)} at ${standbyMs} ms: ${1000 / s.periodMs} Hz`);
+      }
+    }
+  });
+
+  it('refused: a mode not offered, a standby not in Table 11', async () => {
+    await assert.rejects(new Bmp280(new FakeBmp()).init({ mode: 'fast' }), /mode fast/);
+    await assert.rejects(new Bmp280(new FakeBmp()).init({ mode: 'normal', standbyMs: 10 }), /standby 10 ms/);
+  });
+
   it('refused: another chip\'s ID (the BME280\'s 0x60), an oversampling not offered', async () => {
     const f = new FakeBmp();
     f.regs[0xd0] = 0x60;

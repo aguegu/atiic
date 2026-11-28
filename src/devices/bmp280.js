@@ -17,8 +17,14 @@
 // (Pa in Q24.8), here in BigInt.
 // atiic 0.5.1's bme280.js was the starting point: its pressure ADC took
 // bytes 0, 2 and 3 of the burst where it is 0, 1 and 2.
-// One measurement a call (forced mode), the chip asleep between; the IIR
-// filter left as a reset leaves it (off). Supply 1.71-3.6 V: 3.3 V, never
+// Two modes (Table 10): forced, one measurement a call, the chip asleep
+// between; normal, the chip measuring by itself, a standby (t_sb in config,
+// F5h bits 7-5, Table 11: 000 0.5 ms ... 111 4000 ms, written while asleep,
+// as config writes may be ignored in normal mode) after each, each call
+// reading the latest result, its pace periodMs: Table 13's typical
+// measurement time plus the standby (Table 14's rates, e.g. 6 ms, 166.67 a
+// second, at 1 and 1 times and 0.5 ms). The IIR filter left as a reset
+// leaves it (off). Supply 1.71-3.6 V: 3.3 V, never
 // 5 V, on a module without a regulator.
 
 const ADDRESS = 0x76;
@@ -28,11 +34,20 @@ const REG_ID = 0xd0;
 const REG_RESET = 0xe0;
 const REG_STATUS = 0xf3;
 const REG_CTRL_MEAS = 0xf4;
+const REG_CONFIG = 0xf5;
 const REG_DATA = 0xf7; // pressure then temperature, 6 bytes
 const SOFT_RESET = 0xb6;
 const STATUS_MEASURING = 0x08;
 const STATUS_IM_UPDATE = 0x01;
 const MODE_FORCED = 0x01;
+const MODE_NORMAL = 0x03;
+const MODE_MASK = 0x03;
+const T_SB_SHIFT = 5;
+// Table 11: the standby in normal mode (ms) -> its t_sb code
+const STANDBY = { 0.5: 0, 62.5: 1, 125: 2, 250: 3, 500: 4, 1000: 5, 2000: 6, 4000: 7 };
+// Table 13: a measurement's typical time (ms), by pressure/temperature
+// oversampling, for its five settings (the datasheet gives no formula for others)
+export const MEASURE_MS = { '1/1': 5.5, '2/1': 7.5, '4/1': 11.5, '8/1': 19.5, '16/2': 37.5 };
 const OSRS_T_SHIFT = 5;
 const OSRS_P_SHIFT = 2;
 // oversampling (times) -> its 3-bit code
@@ -117,30 +132,52 @@ class Bmp280 {
   }
 
   // a soft reset, its calibration read; oversampling of each (1, 2, 4, 8,
-  // or 16 times) for every measurement after
-  async init({ temperature = 2, pressure = 16 } = {}) {
+  // or 16 times) for every measurement after; mode 'forced' (one a call) or
+  // 'normal' (measuring by itself, standbyMs between: Table 11's 0.5 ... 4000)
+  async init({ temperature = 2, pressure = 16, mode = 'forced', standbyMs = 0.5 } = {}) {
     if (!(await Bmp280.chip.identify(this.bus, this.address))) throw new Error('not a BMP280: its chip ID (D0h) isn\'t 0x58');
     if (!OSRS[temperature] || !OSRS[pressure]) throw new Error(`BMP280: oversampling ${temperature}, ${pressure}: 1, 2, 4, 8 or 16`);
+    if (mode !== 'forced' && mode !== 'normal') throw new Error(`BMP280: mode ${mode}: forced or normal`);
+    if (mode === 'normal' && STANDBY[standbyMs] === undefined) throw new Error(`BMP280: standby ${standbyMs} ms: ${Object.keys(STANDBY).join(', ')}`);
     await this.write(REG_RESET, SOFT_RESET);
     await delay(POLL_MS);
     await this.waitStatus(STATUS_IM_UPDATE, READY_LIMIT_MS, 'the reset\'s calibration copy');
     this.calib = calibration(await this.read(REG_CALIB, CALIB_BYTES));
-    this.ctrl = (OSRS[temperature] << OSRS_T_SHIFT) | (OSRS[pressure] << OSRS_P_SHIFT) | MODE_FORCED;
+    this.mode = mode;
+    const osrs = (OSRS[temperature] << OSRS_T_SHIFT) | (OSRS[pressure] << OSRS_P_SHIFT);
+    const measureMs = MEASURE_MS[`${pressure}/${temperature}`] ?? null;
+    if (mode === 'forced') {
+      this.ctrl = osrs | MODE_FORCED;
+      this.periodMs = measureMs;
+      return;
+    }
+    // normal: the standby set while asleep (after the reset), then running;
+    // its first measurement awaited, so the first read is a result
+    await this.write(REG_CONFIG, STANDBY[standbyMs] << T_SB_SHIFT);
+    this.ctrl = osrs | MODE_NORMAL;
+    await this.write(REG_CTRL_MEAS, this.ctrl);
+    this.periodMs = measureMs === null ? null : measureMs + standbyMs;
+    await delay(POLL_MS);
+    await this.waitStatus(STATUS_MEASURING, MEASURE_LIMIT_MS, 'the first measurement');
   }
 
-  // one measurement (forced mode): { pressure: Pa, temperature: C }
+  // { pressure: Pa, temperature: C }: forced, one measurement made and read;
+  // normal, the latest result read (a new one every periodMs)
   async measure() {
-    await this.write(REG_CTRL_MEAS, this.ctrl);
-    await delay(POLL_MS);
-    await this.waitStatus(STATUS_MEASURING, MEASURE_LIMIT_MS, 'a measurement');
+    if (this.mode === 'forced') {
+      await this.write(REG_CTRL_MEAS, this.ctrl);
+      await delay(POLL_MS);
+      await this.waitStatus(STATUS_MEASURING, MEASURE_LIMIT_MS, 'a measurement');
+    }
     const r = raw(await this.read(REG_DATA, 6));
     const { pressure, temperature } = compensate(this.calib, r.pressure, r.temperature);
     return { pressure, temperature };
   }
 
-  // asleep (forced mode leaves it so after each measurement; for symmetry)
+  // asleep (sleep mode: normal mode stops; forced mode is asleep already
+  // after each measurement)
   async sleep() {
-    await this.write(REG_CTRL_MEAS, this.ctrl & ~0x03);
+    await this.write(REG_CTRL_MEAS, this.ctrl & ~MODE_MASK);
   }
 }
 

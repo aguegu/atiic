@@ -1,5 +1,25 @@
 # Releases
 
+## 1.8.20
+
+- **`Bmp280`'s normal mode** (for i2c.ninja's page; the user: "then we
+  could expose this option on i2c.ninja"): `init({ mode: 'normal',
+  standbyMs })`, the chip measuring by itself (Table 10), the standby
+  between measurements from Table 11 (0.5 to 4000 ms, t_sb in config F5h,
+  written while asleep: the datasheet says config writes may be ignored in
+  normal mode); its first measurement awaited, then `measure()` reads the
+  latest result. `periodMs`, the pace: Table 13's typical measurement time
+  plus the standby, which gives Table 14's rates to the hundredth (a host
+  test, its 0.5, 62.5 and 4000 ms columns); forced mode's is Table 13's
+  time. Only Table 13's five oversampling pairs have a `periodMs` (no
+  formula in the datasheet). The IIR filter still off: Table 6 gives its
+  coefficients, not their codes. On r8845's dart at x1 and 0.5 ms: 158 reads
+  a second at its 6 ms pace, 143 of them new, the mean within 0.04 hPa of
+  x16 forced. Host tests (347 in all); board test 4/4, twice. (Also: the
+  MPU-6050 and MPU-6500 board tests take the address the bench found: the
+  2-in-1 board's SDO/SA0 on Dart's PB13, high, moved them to 0x69 and the
+  BMP280 to 0x77.)
+
 ## 1.8.19
 
 - **`Bmp280` checked against its datasheet** (Bosch, BST-BMP280-DS001
