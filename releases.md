@@ -30,8 +30,10 @@
   on Bosch's worked example: 25.08 C and t_fine 128422 as Bosch gives them,
   the pressure as Zephyr's C computes it, compiled and run on the same
   inputs (Q24.8 25767233, 100653.254 Pa; Bosch's double formula 100653.258).
-  On r8845's dart, a GY-91 module (sold as MPU-9250 + BMP280: an MPU-6500
-  on it, WHO_AM_I 0x70, no magnetometer): 1025.3 hPa, 22.6 C, a still
+  On r8845's dart, a GY-BMP280 module (the purple six-pin board, SDO left
+  free: 0x76; beside it on the bus an "MPU-9250" module that is an
+  MPU-6500, WHO_AM_I 0x70, no magnetometer; first written here as one GY-91
+  board, a guess the user's photo corrected): 1025.3 hPa, 22.6 C, a still
   room's spread 1.6 Pa at x16, x1/x4/x16 within 0.04 hPa. Host tests (344 in
   all); board test 3/3, twice.
 
