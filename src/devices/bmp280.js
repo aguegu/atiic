@@ -182,5 +182,9 @@ class Bmp280 {
 }
 
 Bmp280.addresses = [ADDRESS, 0x77];
+// the calibration's decoding and Bosch's compensation, for a caller without
+// the module path (i2c.ninja's fake bridge makes raw counts with them)
+Bmp280.calibration = calibration;
+Bmp280.compensate = compensate;
 
 export default Bmp280;

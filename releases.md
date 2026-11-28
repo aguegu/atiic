@@ -1,5 +1,12 @@
 # Releases
 
+## 1.8.21
+
+- `Bmp280.calibration` and `Bmp280.compensate`: the calibration's decoding
+  and Bosch's compensation on the class, as `Spl06.MODES` is, for a caller
+  that imports only `atiic` (i2c.ninja's fake bridge makes a BMP280's raw
+  counts with them). No change to the driver.
+
 ## 1.8.20
 
 - **`Bmp280`'s normal mode** (for i2c.ninja's page; the user: "then we

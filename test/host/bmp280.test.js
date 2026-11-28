@@ -100,6 +100,11 @@ describe('bmp280 (host)', () => {
     }
   });
 
+  it('the class carries calibration() and compensate()', () => {
+    assert.equal(Bmp280.calibration, calibration);
+    assert.equal(Bmp280.compensate, compensate);
+  });
+
   it('refused: a mode not offered, a standby not in Table 11', async () => {
     await assert.rejects(new Bmp280(new FakeBmp()).init({ mode: 'fast' }), /mode fast/);
     await assert.rejects(new Bmp280(new FakeBmp()).init({ mode: 'normal', standbyMs: 10 }), /standby 10 ms/);
