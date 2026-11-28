@@ -52,12 +52,22 @@ export async function fifo(t, mpu, restG) {
   while (!samples.length) samples.push(...await mpu.readFifo());
   const t0 = performance.now();
   const first = samples.length; // in the FIFO before the clock started
-  while (performance.now() - t0 < FIFO_TEST_MS) samples.push(...await mpu.readFifo());
+  // the last read takes what the FIFO counted as it began: the samples
+  // queued during it stay there. So at least the rate times the time to
+  // the last read's start, at most the rate times the time to its end (a
+  // slow bridge's read, the MCP2221's ~20 ms, otherwise reads as samples
+  // lost; a lost one throws an overflow)
+  let lastStart = t0;
+  while (performance.now() - t0 < FIFO_TEST_MS) {
+    lastStart = performance.now();
+    samples.push(...await mpu.readFifo());
+  }
   const ms = performance.now() - t0;
+  const msToLast = lastStart - t0;
   await mpu.stopFifo();
   const n = samples.length - first;
-  t.diagnostic(`${n} samples in ${ms.toFixed(0)} ms after the first`);
-  assert.ok(n >= ms * FIFO_RATE_MIN && n <= ms * FIFO_RATE_MAX + 1, `${n} in ${ms.toFixed(0)} ms`);
+  t.diagnostic(`${n} samples in ${ms.toFixed(0)} ms after the first (${msToLast.toFixed(0)} ms to the last read's start)`);
+  assert.ok(n >= msToLast * FIFO_RATE_MIN && n <= ms * FIFO_RATE_MAX + 1, `${n} in ${msToLast.toFixed(0)} to ${ms.toFixed(0)} ms`);
   for (const s of samples) {
     const g = size(s.accelerometers);
     assert.ok(Math.abs(g - restG) < G_AGREE, `|a| ${g} g, at rest ${restG.toFixed(3)} g`);
