@@ -3,7 +3,8 @@
 JavaScript drivers for I2C and SPI sensors and displays, run from a PC
 through WCH's CH341 USB adapter (`1a86:5512`, in its I2C/SPI mode) or its
 high-speed successor the CH347 (I2C, SPI and its GPIOs: a CH347T in mode
-1, or a CH347F): in Node.js, and in the browser over WebUSB. Write and test a device driver on
+1, or a CH347F): in Node.js, and in the browser over WebUSB; or Microchip's
+MCP2221 / MCP2221A (I2C, in Node.js; WebHID in the browser). Write and test a device driver on
 your desktop in a modern language, with unit tests, instead of reflashing a
 microcontroller; or chart the readings in a web app, such as
 [i2c.ninja](https://i2c.ninja).
@@ -14,8 +15,8 @@ microcontroller; or chart the readings in a web app, such as
 > USB-to-I2C bridge and try it before writing a line of code.
 
 - **Adapter-free drivers:** a driver takes any bus with `write`, `read`,
-  `writeRead` (I2C), or `spi` and `pins` (SPI); the CH341 and the CH347
-  are such buses.
+  `writeRead` (I2C), or `spi` and `pins` (SPI); the CH341, the CH347, the
+  MCP2221 and dart are such buses.
 - **I2C and SPI on one dongle:** the CH341's I2C at 20-750 kHz, its SPI
   (mode 0, ~110 KB/s), its D0-D5 lines as chip selects, resets, BUSY inputs.
 - **The same driver on either bus:** `SpiRegisters` turns SPI and a chip
@@ -152,7 +153,8 @@ low from power-up.
 - The CH341 adapter (I2C, SPI, D0-D7, speeds): [docs/ch341.md](docs/ch341.md)
 - The CH347 adapter (its modes, I2C as measured): [docs/ch347.md](docs/ch347.md)
 - The dart adapter (the user's own bridge, WebUSB or Web Bluetooth, clock stretching waited for): [docs/dart.md](docs/dart.md)
-- The two side by side on I2C: [docs/i2c_adapters.md](docs/i2c_adapters.md)
+- The MCP2221 adapter (Microchip's MCP2221/MCP2221A: I2C over its HID interface, Linux's hid-mcp2221 detached in Node): [docs/mcp2221.md](docs/mcp2221.md)
+- The CH341 and CH347 side by side on I2C: [docs/i2c_adapters.md](docs/i2c_adapters.md)
 - Releases: [releases.md](releases.md)
 
 1.0.0 started over from an empty tree. The STC8H Atiic serial-to-I2C bridge

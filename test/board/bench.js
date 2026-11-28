@@ -4,6 +4,7 @@
 import { openCh341 } from '../../src/adapters/ch341/node.js';
 import { openCh347 } from '../../src/adapters/ch347/node.js';
 import { openDart } from '../../src/adapters/dart/node.js';
+import { openMcp2221 } from '../../src/adapters/mcp2221/node.js';
 import { Mpu6050, Mpu6500, Bmx055Accel, Bmx055Gyro, Bmx055Mag, Max30102, Sht20, Htu21d, Sht3x, Sht4x, Hdc1080, Cht8305, Spl06, Bmp280, Vl53l1x, Mlx90614, Aht21, Bh1745, Ina231, Hmc5883l, Qmc5883l, Adxl345, Itg3200, Ags2602, Lm75, Opt3001, Ens160, Ap3216c, Sgp40, Sgp30, Max30100, As7341, Tcs34725, Vl6180x, SpiRegisters } from '../../src/index.js';
 
 // for test/board/ch341.test.js, each chip's registers as the CH341's
@@ -41,16 +42,16 @@ const OTHERS = [Sht20, Htu21d, Sht3x, Sht4x, Hdc1080, Cht8305, Opt3001, Ens160, 
 
 // BENCH_ADAPTER (from .env.local, or the environment): the I2C bus the
 // chips' tests run on, ch341 (the default) or ch347 (a CH347T in mode 1 or a
-// CH347F), or dart (the user's bridge, docs/dart.md: I2C only so
-// far). The displays' tests run on it too (their lines in its names:
+// CH347F), dart (the user's bridge, docs/dart.md: I2C only so
+// far) or mcp2221 (Microchip's MCP2221/MCP2221A, docs/mcp2221.md: I2C only). The displays' tests run on it too (their lines in its names:
 // BENCH_ST7735=res=IO4,dc=IO6,cs=IO2); the BMX055 and MPU-6500 SPI benches
 // and the CH341's pin test stay on the CH341
 export const ADAPTER = process.env.BENCH_ADAPTER || 'ch341';
 // BENCH_SPI_HZ: the CH347's SCK (7.5 MHz by default; 60 MHz / 2^n); the
 // CH341's is fixed
 export const SPI_HZ = process.env.BENCH_SPI_HZ ? Number(process.env.BENCH_SPI_HZ) : undefined;
-const OPENERS = { ch341: (hz) => openCh341(hz), ch347: (hz) => openCh347(hz, SPI_HZ ? { spiHz: SPI_HZ } : {}), dart: (hz) => openDart(hz) };
-if (!OPENERS[ADAPTER]) throw new Error(`BENCH_ADAPTER ${ADAPTER}: ch341, ch347 or dart`);
+const OPENERS = { ch341: (hz) => openCh341(hz), ch347: (hz) => openCh347(hz, SPI_HZ ? { spiHz: SPI_HZ } : {}), dart: (hz) => openDart(hz), mcp2221: (hz) => openMcp2221(hz) };
+if (!OPENERS[ADAPTER]) throw new Error(`BENCH_ADAPTER ${ADAPTER}: ch341, ch347, dart or mcp2221`);
 export const openBus = (hz) => OPENERS[ADAPTER](hz);
 
 // BENCH_PS (from .env.local, or the environment): the CH341 line wired to a

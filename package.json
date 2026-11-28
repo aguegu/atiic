@@ -1,7 +1,7 @@
 {
   "name": "atiic",
-  "version": "1.8.22",
-  "description": "JavaScript I2C and SPI drivers for sensors and displays (MPU-6050, BMX055, MAX30102, VL53L1X, ST7735, GC9A01, SSD1680 e-paper ...), adapter-free; WCH's CH341 or CH347 as the USB bridge, in Node.js and over WebUSB; the Dart bridge over WebUSB or Web Bluetooth",
+  "version": "1.9.0",
+  "description": "JavaScript I2C and SPI drivers for sensors and displays (MPU-6050, BMX055, MAX30102, VL53L1X, ST7735, GC9A01, SSD1680 e-paper ...), adapter-free; WCH's CH341 or CH347 as the USB bridge, in Node.js and over WebUSB; the Dart bridge over WebUSB or Web Bluetooth; Microchip's MCP2221 in Node.js (WebHID in the browser)",
   "type": "module",
   "exports": {
     ".": "./src/index.js",
@@ -10,7 +10,9 @@
     "./adapters/ch347": "./src/adapters/ch347/index.js",
     "./adapters/ch347/node": "./src/adapters/ch347/node.js",
     "./adapters/dart": "./src/adapters/dart/index.js",
-    "./adapters/dart/node": "./src/adapters/dart/node.js"
+    "./adapters/dart/node": "./src/adapters/dart/node.js",
+    "./adapters/mcp2221": "./src/adapters/mcp2221/index.js",
+    "./adapters/mcp2221/node": "./src/adapters/mcp2221/node.js"
   },
   "files": [
     "src",
@@ -32,6 +34,9 @@
     "spi",
     "ch341",
     "ch341a",
+    "mcp2221",
+    "mcp2221a",
+    "webhid",
     "webusb",
     "web-bluetooth",
     "nodejs",

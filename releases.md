@@ -1,5 +1,32 @@
 # Releases
 
+## 1.9.0
+
+- **A new bridge: Microchip's MCP2221 / MCP2221A** (`04d8:00dd`), I2C
+  (`atiic/adapters/mcp2221`, `atiic/adapters/mcp2221/node`; the user: "it is
+  a new bridge"). The same bus as the other adapters: `scan()`, `write()`,
+  `read()`, `writeRead()`, `acks()`, and `info()` (revisions, the lines,
+  the SCL). Its I2C is on a HID interface: each command a 64-byte report,
+  the chip running the transfer and asked how it went (datasheet
+  DS20005292C, section 3.1); the engine's state codes and the SCL divider's
+  formula, which the datasheet leaves out, from Linux's hid-mcp2221 and
+  checked on the chip. Over 60 bytes a transfer in reports of 60; a failed
+  transfer cancelled and the bus freed (Table 3-1); a busy engine asked
+  again. In Node through libusb, Linux's hid-mcp2221 detached and attached
+  again at close (its `i2c-N` back after); in a browser a WebHID
+  `HIDDevice` (not tried yet: on Linux hid-mcp2221 leaves no `hidraw` node
+  for Chrome to see). SCL 46.5-400 kHz. docs/mcp2221.md.
+- On r8845's MCP2221A (hardware A6, firmware 1.2) with an MPU-6050:
+  `test/board/mcp2221.test.js` 7/7 (a 1,200-byte read, a 64-byte write, a
+  missing device then the bus fine); `mpu6050.test.js` 5/5, three runs; an
+  MPU-6050 reading 6.3 ms at 400 kHz. Host tests against a fake chip (11;
+  360 in all). `BENCH_ADAPTER=mcp2221` on the bench.
+- The MPU board tests' FIFO check measured its window to the end of the last
+  read, though that read takes only what the FIFO held as it began: on the
+  MCP2221 (a read of about 20 ms) 292 samples in 317 ms read as lost
+  (no overflow). Now at least the rate to the last read's start, at most to
+  its end; an overflow still throws.
+
 ## 1.8.22
 
 - **Fixed: `Bmp280`'s normal mode didn't start at 8 times** (i2c.ninja's

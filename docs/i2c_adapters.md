@@ -3,7 +3,10 @@
 atiic drives I2C through two WCH chips. The device drivers don't know
 which one is under them (both are a bus with `scan`, `write`, `read`,
 `writeRead`); this is where the two differ. Each adapter's own doc has the
-details: [ch341.md](ch341.md), [ch347.md](ch347.md).
+details: [ch341.md](ch341.md), [ch347.md](ch347.md). Microchip's MCP2221 and the user's dart are
+buses too, each with its own doc ([mcp2221.md](mcp2221.md), [dart.md](dart.md)): the MCP2221 talks
+HID (64-byte reports, each a USB round trip of about 2 ms, the chip running each
+transfer by itself), so it compares with neither table column.
 
 | | CH341 (A/B/F/T) | CH347 (T in mode 1, F) |
 |---|---|---|
