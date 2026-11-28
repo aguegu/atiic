@@ -108,7 +108,7 @@ has had it. Addresses in **bold** are the ones board-tested.
 | SHT20 | **0x40** | fixed | 0x40 |
 | SHT3x | **0x44**, 0x45 | ADDR pin (low: 0x44; never floating) | 0x44 |
 | SPL06 | **0x77**, 0x76 | SDO pin (to GND: 0x76) | 0x77 |
-| BMP280 | **0x76**, 0x77 | SDO pin (high: 0x77) | 0x76 (a GY-BMP280, SDO free) |
+| BMP280 | **0x76**, 0x77 | SDO pin (high: 0x77) | 0x76 (a 2-in-1 board with an MPU-6500, sold as MPU-9250 + BMP280) |
 | AHT21B / AHT30 / AHT20 | **0x38** | fixed | 0x38 |
 | MAX30100 | **0x57** | fixed | 0x57 |
 | SGP30 | **0x58** | fixed | 0x58 |
