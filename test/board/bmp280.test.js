@@ -45,25 +45,29 @@ describe('bmp280 (board)', onlyWith(Bmp280), () => {
     assert.ok(sd(ps) < STILL_SD_PA, `sd ${sd(ps)} Pa`);
   });
 
-  it('normal mode, the fastest (x1, 0.5 ms standby): its own pace, new results, the same air', async (t) => {
-    await s.init({ temperature: 2, pressure: 16 });
-    const forced = (await s.measure()).pressure;
-    await s.init({ temperature: 1, pressure: 1, mode: 'normal', standbyMs: 0.5 });
-    const ps = [];
-    const t0 = Date.now();
-    while (Date.now() - t0 < NORMAL_MS) {
-      const t1 = Date.now();
-      ps.push((await s.measure()).pressure);
-      await new Promise((r) => setTimeout(r, Math.max(0, s.periodMs - (Date.now() - t1))));
-    }
-    const changed = ps.filter((p, i) => i && p !== ps[i - 1]).length;
-    const mean = ps.reduce((x, y) => x + y) / ps.length;
-    t.diagnostic(`${ps.length} reads in ${NORMAL_MS} ms (period ${s.periodMs} ms), ${changed} new values; mean ${(mean / 100).toFixed(2)} hPa, x16 forced ${(forced / 100).toFixed(2)}`);
-    await s.sleep();
-    assert.ok(ps.length >= NORMAL_MS / s.periodMs / 2, `${ps.length} reads: not keeping up with ${s.periodMs} ms`);
-    assert.ok(changed >= ps.length / 4, `${changed} of ${ps.length} reads new: results not coming`);
-    assert.ok(Math.abs(mean - forced) < SETTINGS_AGREE_PA, `normal ${mean} Pa vs forced ${forced} Pa`);
-  });
+  for (const [pressure, temperature] of [[1, 1], [8, 1]]) {
+    // x8: i2c.ninja's height page; with a 0.5 ms standby the chip is nearly
+    // always converting (its status seldom idle: 1.8.21's start timed out)
+    it(`normal mode, x${pressure} and a 0.5 ms standby: its own pace, new results, the same air`, async (t) => {
+      await s.init({ temperature: 2, pressure: 16 });
+      const forced = (await s.measure()).pressure;
+      await s.init({ temperature, pressure, mode: 'normal', standbyMs: 0.5 });
+      const ps = [];
+      const t0 = Date.now();
+      while (Date.now() - t0 < NORMAL_MS) {
+        const t1 = Date.now();
+        ps.push((await s.measure()).pressure);
+        await new Promise((r) => setTimeout(r, Math.max(0, s.periodMs - (Date.now() - t1))));
+      }
+      const changed = ps.filter((p, i) => i && p !== ps[i - 1]).length;
+      const mean = ps.reduce((x, y) => x + y) / ps.length;
+      t.diagnostic(`${ps.length} reads in ${NORMAL_MS} ms (period ${s.periodMs} ms), ${changed} new values; mean ${(mean / 100).toFixed(2)} hPa, x16 forced ${(forced / 100).toFixed(2)}`);
+      await s.sleep();
+      assert.ok(ps.length >= NORMAL_MS / s.periodMs / 2, `${ps.length} reads: not keeping up with ${s.periodMs} ms`);
+      assert.ok(changed >= ps.length / 4, `${changed} of ${ps.length} reads new: results not coming`);
+      assert.ok(Math.abs(mean - forced) < SETTINGS_AGREE_PA, `normal ${mean} Pa vs forced ${forced} Pa`);
+    });
+  }
 
   it('other oversampling settings: the same air', async (t) => {
     const ps = [];

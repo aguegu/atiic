@@ -48,6 +48,8 @@ const STANDBY = { 0.5: 0, 62.5: 1, 125: 2, 250: 3, 500: 4, 1000: 5, 2000: 6, 400
 // Table 13: a measurement's typical time (ms), by pressure/temperature
 // oversampling, for its five settings (the datasheet gives no formula for others)
 export const MEASURE_MS = { '1/1': 5.5, '2/1': 7.5, '4/1': 11.5, '8/1': 19.5, '16/2': 37.5 };
+// and its maximum, the time a first result is sure to be there by
+export const MEASURE_MAX_MS = { '1/1': 6.4, '2/1': 8.7, '4/1': 13.3, '8/1': 22.5, '16/2': 43.2 };
 const OSRS_T_SHIFT = 5;
 const OSRS_P_SHIFT = 2;
 // oversampling (times) -> its 3-bit code
@@ -152,13 +154,15 @@ class Bmp280 {
       return;
     }
     // normal: the standby set while asleep (after the reset), then running;
-    // its first measurement awaited, so the first read is a result
+    // its first measurement waited out (Table 13's maximum, else the limit),
+    // so the first read is a result. Not by status: with a short standby the
+    // chip is converting nearly all the time (19.5 ms then 0.5 ms at 8
+    // times), and measuring is seldom seen clear: r8845's read 0x0C each time
     await this.write(REG_CONFIG, STANDBY[standbyMs] << T_SB_SHIFT);
     this.ctrl = osrs | MODE_NORMAL;
     await this.write(REG_CTRL_MEAS, this.ctrl);
     this.periodMs = measureMs === null ? null : measureMs + standbyMs;
-    await delay(POLL_MS);
-    await this.waitStatus(STATUS_MEASURING, MEASURE_LIMIT_MS, 'the first measurement');
+    await delay(MEASURE_MAX_MS[`${pressure}/${temperature}`] ?? MEASURE_LIMIT_MS);
   }
 
   // { pressure: Pa, temperature: C }: forced, one measurement made and read;

@@ -1,5 +1,19 @@
 # Releases
 
+## 1.8.22
+
+- **Fixed: `Bmp280`'s normal mode didn't start at 8 times** (i2c.ninja's
+  height page on r8845's dart: "BMP280: the first measurement not done in
+  100 ms (status 0xc)"). `init()` waited for status measuring to clear
+  before the first read; with a 0.5 ms standby the chip converts nearly all
+  the time (19.5 ms, then 0.5 ms at 8 times), so a 2 ms poll seldom saw it
+  clear. Now the first measurement is waited out by time: Table 13's
+  maximum for the setting (6.4 to 43.2 ms; else the 100 ms limit). Host
+  test: a chip whose status never clears in normal mode, red before (the
+  same error), green after; board test: normal mode at x1 and at x8, 5/5
+  twice (x8: 49 reads a second at 20 ms, 48 new, within 0.03 hPa of x16
+  forced). Host tests 349.
+
 ## 1.8.21
 
 - `Bmp280.calibration` and `Bmp280.compensate`: the calibration's decoding

@@ -82,6 +82,18 @@ describe('bmp280 (host)', () => {
     assert.deepEqual(f.writes, [[0xf4, (1 << 5) | (1 << 2)]]);
   });
 
+  it('normal mode at x8, 0.5 ms standby: never seen idle (status measuring stays set), init still starts', async () => {
+    // a 19.5 ms measurement and a 0.5 ms rest: the chip is almost always
+    // converting, as r8845's read 0x0C each time (2026-11-28: init timed out)
+    const f = new FakeBmp();
+    const write = f.write.bind(f);
+    f.write = async (address, [reg, v]) => { await write(address, [reg, v]); if (reg === 0xf4 && (v & 3) === 3) f.regs[0xf3] = 0x0c; };
+    const s = new Bmp280(f);
+    await s.init({ pressure: 8, temperature: 1, mode: 'normal', standbyMs: 0.5 });
+    assert.equal(s.periodMs, 20);
+    assert.equal((await s.measure()).pressure * 256, 25767233);
+  });
+
   it('periodMs in normal mode: Table 14\'s rates (Table 13\'s times plus the standby)', async () => {
     // Table 14 (typical ODR, Hz), its 0.5, 62.5 and 4000 ms columns, by Table 13's five settings
     const TABLE_14 = [
