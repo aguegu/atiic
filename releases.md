@@ -1,5 +1,18 @@
 # Releases
 
+## 1.8.19
+
+- **`Bmp280` checked against its datasheet** (Bosch, BST-BMP280-DS001
+  revision 1.26, fetched for i2c.ninja's page; `docs/datasheets.md`): the
+  chip ID 0x58, the reset word, status, ctrl_meas, the oversampling codes
+  (Tables 4, 5), the modes (Table 10) and the address rule (0x76 SDO to
+  GND, 0x77 to VDDIO) all as the driver had them from Zephyr's; the source
+  now cites the datasheet. Corrected: 1.8.18's host test called its example
+  "Bosch's worked example", but revision 1.26 has none: the calibration and
+  raw values are the ones widely quoted from an earlier Bosch datasheet
+  (their 25.08 C and t_fine 128422 match), the pressure still pinned to
+  Zephyr's C. No code change.
+
 ## 1.8.18
 
 - **`Bmp280`, Bosch's BMP280 barometer** (the user: "write the BMP280

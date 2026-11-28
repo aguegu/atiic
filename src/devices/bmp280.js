@@ -1,19 +1,20 @@
 // Bosch's BMP280: barometric pressure and temperature, at 0x76 (SDO to GND)
-// or 0x77 (SDO high). Adapter-free: any I2C bus with write(address, bytes)
-// and writeRead(address, bytes, n).
+// or 0x77 (SDO to VDDIO). Adapter-free: any I2C bus with write(address,
+// bytes) and writeRead(address, bytes, n).
 //
-// Its registers and compensation as Zephyr's bme280 driver has them (it
-// serves the BMP280 too; drivers/sensor/bosch/bme280: bme280.h, bme280.c):
-// the chip ID (D0h) 0x58 (0x56, 0x57 engineering samples; the BME280's
-// 0x60, with humidity, is another chip); a soft reset (E0h = 0xB6), then
-// status (F3h) im_update (bit 0) clear, the calibration copied; dig_T1..T3,
-// dig_P1..P9 from 88h, 24 bytes, little-endian, T1 and P1 unsigned; ctrl_meas
-// (F4h): osrs_t in bits 7-5, osrs_p in 4-2 (001 once ... 101 16 times, 000
-// skipped), the mode in 1-0 (00 sleep, 01 forced, 11 normal); the results
-// from F7h, pressure then temperature, 20 bits each (MSB, LSB, XLSB's top
-// four); status measuring (bit 3) while a conversion runs. Compensation:
-// Bosch's integer routines, temperature in 32 bits (0.01 C, t_fine for the
-// pressure), pressure in 64 (Pa in Q24.8), here in BigInt.
+// Per its datasheet (docs/BST-BMP280-DS001.pdf, revision 1.26): the chip ID
+// (D0h) 0x58 (Zephyr's bme280 driver also takes 0x56, 0x57, engineering
+// samples; the BME280's 0x60, with humidity, is another chip); a soft reset
+// (E0h = 0xB6), then status (F3h) im_update (bit 0) clear, the calibration
+// copied; dig_T1..T3, dig_P1..P9 from 88h, 24 bytes, little-endian, T1 and
+// P1 unsigned; ctrl_meas (F4h): osrs_t in bits 7-5, osrs_p in 4-2 (Tables 4,
+// 5: 001 once ... 101 16 times, 000 skipped), the mode in 1-0 (Table 10: 00
+// sleep, 01 forced, 11 normal); the results from F7h, pressure then
+// temperature, 20 bits each (MSB, LSB, XLSB's top four); status measuring
+// (bit 3) while a conversion runs, 5.5 to 37.5 ms (Table 13). Compensation:
+// Bosch's integer routines as Zephyr's driver has them (bme280.c),
+// temperature in 32 bits (0.01 C, t_fine for the pressure), pressure in 64
+// (Pa in Q24.8), here in BigInt.
 // atiic 0.5.1's bme280.js was the starting point: its pressure ADC took
 // bytes 0, 2 and 3 of the burst where it is 0, 1 and 2.
 // One measurement a call (forced mode), the chip asleep between; the IIR

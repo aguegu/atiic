@@ -1,15 +1,17 @@
 // the BMP280 driver against a fake sensor: the calibration's layout (T1, P1
-// unsigned), the 20-bit results, Bosch's integer compensation on its own
-// worked example, a reset awaited, one forced measurement a call
+// unsigned), the 20-bit results, Bosch's integer compensation on an example,
+// a reset awaited, one forced measurement a call
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { Bmp280 } from '../../src/index.js';
 import { calibration, raw, compensate } from '../../src/devices/bmp280.js';
 
-// Bosch's worked example (its calibration and raw values): 25.08 C, t_fine
-// 128422; the pressure as Zephyr's bme280_compensate_press gives it, its C
-// compiled and run on these inputs (2026-11-28): Q24.8 25767233, 100653.254
-// Pa (Bosch's double-precision formula: 100653.258)
+// An example calibration and raw readings, as widely quoted from an earlier
+// Bosch datasheet (revision 1.26, docs/, has no worked example): 25.08 C,
+// t_fine 128422 as quoted with them; the pressure as Zephyr's
+// bme280_compensate_press gives it, its C compiled and run on these inputs
+// (2026-11-28): Q24.8 25767233, 100653.254 Pa (Bosch's double-precision
+// formula: 100653.258)
 const EXAMPLE = { t1: 27504, t2: 26435, t3: -1000, p1: 36477, p2: -10685, p3: 3024, p4: 2855, p5: 140, p6: -7, p7: 15500, p8: -14600, p9: 6000 };
 const ADC_T = 519888;
 const ADC_P = 415148;
@@ -48,7 +50,7 @@ describe('bmp280 (host)', () => {
     assert.deepEqual(raw(dataBytes(ADC_P, ADC_T)), { pressure: ADC_P, temperature: ADC_T });
   });
 
-  it('compensate: Bosch\'s worked example, 25.08 C (t_fine 128422); the pressure as Zephyr\'s C, 25767233 / 256 Pa', () => {
+  it('compensate: the example, 25.08 C (t_fine 128422) as quoted; the pressure as Zephyr\'s C, 25767233 / 256 Pa', () => {
     const r = compensate(EXAMPLE, ADC_P, ADC_T);
     assert.equal(r.tFine, 128422);
     assert.equal(r.temperature, 25.08);

@@ -22,6 +22,7 @@ Links go to a maker's product page where one is known, else its site.
 | `AP3216C-Rev0.80.pdf` | AP3216C light and proximity | [Lite-On](https://optoelectronics.liteon.com) | 0.80 | `c5f3fb6fab48` |
 | `AP3216C-Rev0.86.pdf` | AP3216C light and proximity | [Lite-On](https://optoelectronics.liteon.com) | 0.86 | `5d492369365e` |
 | `AS7341-DS000504.pdf` | AS7341 spectral sensor | [ams OSRAM](https://ams-osram.com) | DS000504 | `009dda25dce2` |
+| `BST-BMP280-DS001.pdf` | BMP280 barometric pressure | [Bosch Sensortec](https://www.bosch-sensortec.com) | DS001-26 (1.26, 2021-10) | `473ff27d9df6` |
 | `BST-BMX055-DS000.pdf` | BMX055 9-axis IMU | [Bosch Sensortec](https://www.bosch-sensortec.com) | DS000 | `347ecf413def` |
 | `CHT8305C-rev2.5.pdf` | CHT8305C humidity and temperature | Sensylink | 2.5 (2021-10-26) | `cce7b06dda85` |
 | `ENS160-v1.3.pdf` | ENS160 air quality | [ScioSense](https://www.sciosense.com) | 1.3 | `dbe06607f42b` |
