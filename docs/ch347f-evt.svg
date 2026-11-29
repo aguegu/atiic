@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1258" width="1200" height="1258" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1278" width="1200" height="1278" font-family="Helvetica, Arial, sans-serif">
   <title>CH347F EVT (CH347F-EVT-R0): the headers</title>
-  <rect width="1200" height="1258" fill="#ffffff"/>
+  <rect width="1200" height="1278" fill="#ffffff"/>
   <text x="600.0" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">CH347F EVT (CH347F-EVT-R0): the headers</text>
   <text x="600.0" y="62" text-anchor="middle" font-size="13" fill="#555">Top view, USB-B down, as WCH's photo. Each pin: its silkscreen, its function, and for the I/O lines their pins() name (IOn: WCH's GPIOn).</text>
   <rect x="300" y="100" width="600" height="660" rx="24" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
@@ -324,6 +324,7 @@
   <text x="40" y="1140.0" font-size="12" fill="#374151">• SDA and SCL are pulled up on the board, 2 kΩ to VIO (R3 on SDA, R1 on SCL): a module's own pull-ups add to them.</text>
   <text x="40" y="1160.0" font-size="12" fill="#374151">• IO0 is CTS0, IO1 RTS0, IO2 DTR0 (UART0's modem lines); IO3 TRST, IO4 TCK, IO5 TDO, IO6 TDI, IO7 TMS (JTAG): none shares the SPI or I2C.</text>
   <text x="40" y="1180.0" font-size="12" fill="#374151">• UART0 and UART1 are the two serial ports, ttyACM on Linux. 3V3 is the board's 3.3 V (U1, from USB): power 3.3 V parts from it.</text>
-  <text x="40" y="1214.0" font-size="10" fill="#6b7280">Board: WCH's photo (CH347EVT_EN V1.5), its KiCad design (CH347F-R0, 50 x 55 mm: the chips' pins by its nets), CH347SCH. GPIOs: CH347DS1 V1.6. The I2C switch: WCH's Linux driver. atiic docs/ch347.md.</text>
-  <text x="1160" y="1238.0" text-anchor="end" font-size="10" fill="#6b7280">atiic · github.com/aguegu/atiic · MIT · © 2026 Weihong Guan (aGuegu), drawn with Claude</text>
+  <text x="40" y="1200.0" font-size="12" fill="#374151">• Interrupts (WCH's DLL): INT0 and INT1, each on one of IO0, IO1, IO2, IO3, IO4, IO5, IO6, IO7, falling, rising or either edge; not in atiic yet.</text>
+  <text x="40" y="1234.0" font-size="10" fill="#6b7280">Board: WCH's photo (CH347EVT_EN V1.5), its KiCad design (CH347F-R0, 50 x 55 mm: the chips' pins by its nets), CH347SCH. GPIOs: CH347DS1 V1.6. The I2C switch: WCH's Linux driver. atiic docs/ch347.md.</text>
+  <text x="1160" y="1258.0" text-anchor="end" font-size="10" fill="#6b7280">atiic · github.com/aguegu/atiic · MIT · © 2026 Weihong Guan (aGuegu), drawn with Claude</text>
 </svg>
