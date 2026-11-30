@@ -3,28 +3,28 @@
   <rect width="1200" height="1007" fill="#ffffff"/>
   <text x="600.0" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">MCP2221A breakout (USB to I2C / UART / GPIO)</text>
   <text x="600.0" y="62" text-anchor="middle" font-size="13" fill="#555">Top view, USB-C down, to scale (the board 17.8 x 25.4 mm). Both 6-pin rows, each pin's job; atiic and i2c.ninja use its I2C.</text>
-  <rect x="446.203" y="150" width="307.59400000000005" height="439.42" rx="24.22" fill="#eef1f5" stroke="#9aa3ad" stroke-width="2"/>
+  <rect x="446.203" y="150" width="307.59400000000005" height="439.42" rx="24.22" fill="#4b5563" stroke="#1f2937" stroke-width="2"/>
   <circle cx="490.145" cy="193.942" r="39.79" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="490.145" cy="193.942" r="21.625" fill="#ffffff" stroke="#9c7f2f"/>
   <circle cx="709.855" cy="193.942" r="39.79" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="709.855" cy="193.942" r="21.625" fill="#ffffff" stroke="#9c7f2f"/>
   <circle cx="490.145" cy="545.4780000000001" r="21.971" fill="#ffffff" stroke="#55595f" stroke-width="2"/>
   <circle cx="709.855" cy="545.4780000000001" r="21.971" fill="#ffffff" stroke="#55595f" stroke-width="2"/>
   <rect x="550.0202999999999" y="301.0463" width="69.2" height="69.2" rx="3" fill="#2b2b2b" stroke="#111"/>
   <text x="584.6202999999999" y="339.6463" text-anchor="middle" font-size="12" font-weight="bold" fill="#d6d6d6">2221A</text>
-  <text transform="translate(535.6928 321.3738) rotate(-90)" text-anchor="middle" font-size="26.0" font-weight="bold" fill="#374151">MCP2221</text>
+  <text transform="translate(535.6928 321.3738) rotate(-90)" text-anchor="middle" font-size="26.0" font-weight="bold" fill="#fff">MCP2221</text>
   <rect x="641.0875" y="374.5194" width="27.680000000000003" height="51.900000000000006" rx="2" fill="#2b2b2b"/>
-  <text x="654.9275" y="369.5194" text-anchor="middle" font-size="9" fill="#374151">3V3 reg.</text>
+  <text x="654.9275" y="369.5194" text-anchor="middle" font-size="9" fill="#e5e7eb">3V3 reg.</text>
   <rect x="533.4295999999999" y="405.7459" width="27.680000000000003" height="55.36000000000001" rx="1" fill="#1b1b1b" stroke="#888"/>
-  <text x="547.2696" y="473.1059" text-anchor="middle" font-size="9" fill="#374151">R1</text>
+  <text x="547.2696" y="473.1059" text-anchor="middle" font-size="9" fill="#e5e7eb">R1</text>
   <rect x="650.2046" y="230.6353" width="13.840000000000002" height="27.680000000000003" fill="#86efac" stroke="#4d7c0f"/>
-  <text x="657.1246" y="270.3153" text-anchor="middle" font-size="9" fill="#374151">LED</text>
-  <rect x="621.7806999999999" y="404.1543" width="31.14" height="76.12" rx="3" fill="none" stroke="#7c3aed" stroke-dasharray="3 2"/>
-  <rect x="627.3167" y="404.2062" width="20.241" height="27.680000000000003" fill="none" stroke="#7c3aed"/>
-  <text x="659.8407" y="422.0462" font-size="10" font-style="italic" fill="#7c3aed">3</text>
-  <rect x="627.3167" y="452.5424" width="20.241" height="27.680000000000003" fill="none" stroke="#7c3aed"/>
-  <text x="659.8407" y="470.38239999999996" font-size="10" font-style="italic" fill="#7c3aed">5</text>
-  <rect x="627.3167" y="428.3743" width="20.241" height="27.680000000000003" fill="none" stroke="#7c3aed"/>
-  <text x="618.3207" y="433.2143" text-anchor="end" font-size="10" font-style="italic" fill="#7c3aed">Vlogic</text>
-  <text x="618.3207" y="446.2143" text-anchor="end" font-size="10" font-style="italic" fill="#7c3aed">(back)</text>
+  <text x="657.1246" y="270.3153" text-anchor="middle" font-size="9" fill="#e5e7eb">LED</text>
+  <rect x="621.7806999999999" y="404.1543" width="31.14" height="76.12" rx="3" fill="none" stroke="#c4b5fd" stroke-dasharray="3 2"/>
+  <rect x="627.3167" y="404.2062" width="20.241" height="27.680000000000003" fill="none" stroke="#c4b5fd"/>
+  <text x="659.8407" y="422.0462" font-size="10" font-style="italic" fill="#c4b5fd">3</text>
+  <rect x="627.3167" y="452.5424" width="20.241" height="27.680000000000003" fill="none" stroke="#c4b5fd"/>
+  <text x="659.8407" y="470.38239999999996" font-size="10" font-style="italic" fill="#c4b5fd">5</text>
+  <rect x="627.3167" y="428.3743" width="20.241" height="27.680000000000003" fill="none" stroke="#c4b5fd"/>
+  <text x="618.3207" y="433.2143" text-anchor="end" font-size="10" font-style="italic" fill="#c4b5fd">Vlogic</text>
+  <text x="618.3207" y="446.2143" text-anchor="end" font-size="10" font-style="italic" fill="#c4b5fd">(back)</text>
   <rect x="548.1" y="150.0" width="103.80000000000001" height="73.525" rx="2" fill="#f4f4f2" stroke="#9ca3af"/>
   <rect x="561.94" y="156.92" width="76.12" height="27.680000000000003" rx="1" fill="#d6d3d1"/>
   <rect x="568.8599999999999" y="223.5942" width="10.38" height="27.680000000000003" fill="#c9ccd1"/>
@@ -36,10 +36,10 @@
   <rect x="620.76" y="223.5942" width="10.38" height="27.680000000000003" fill="#c9ccd1"/>
   <text transform="translate(629.95 142) rotate(-90)" font-size="11" font-weight="bold" fill="#475569">GND</text>
   <text x="657.2629999999999" y="138" font-size="11" fill="#475569">STEMMA QT / Qwiic (V+ is VCC)</text>
-  <text transform="translate(667.7158999999999 209.3217) rotate(-90)" text-anchor="middle" font-size="10" font-weight="bold" fill="#374151">I2C</text>
+  <text transform="translate(667.7158999999999 209.3217) rotate(-90)" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">I2C</text>
   <circle cx="490.145" cy="259.855" r="9" fill="#e5e7eb" stroke="#b8bec5"/>
   <circle cx="490.145" cy="259.855" r="4" fill="#7a5b10"/>
-  <text x="466.174" y="263.855" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">G0</text>
+  <text x="466.174" y="263.855" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">G0</text>
   <line x1="446.203" y1="259.855" x2="438.203" y2="259.855" stroke="#94a3b8"/>
   <rect x="276.203" y="248.85500000000002" width="118" height="22" rx="11" fill="#ccfbf1" stroke="#2f9e8f"/>
   <text x="335.203" y="263.855" text-anchor="middle" font-size="11.5" fill="#1f2937">GPIO (LED_URX)</text>
@@ -47,7 +47,7 @@
   <text x="235.20299999999997" y="263.855" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f2937">GP0</text>
   <circle cx="490.145" cy="303.797" r="9" fill="#e5e7eb" stroke="#b8bec5"/>
   <circle cx="490.145" cy="303.797" r="4" fill="#7a5b10"/>
-  <text x="466.174" y="307.797" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">G1</text>
+  <text x="466.174" y="307.797" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">G1</text>
   <line x1="446.203" y1="303.797" x2="438.203" y2="303.797" stroke="#94a3b8"/>
   <rect x="276.203" y="292.797" width="118" height="22" rx="11" fill="#ccfbf1" stroke="#2f9e8f"/>
   <text x="335.203" y="307.797" text-anchor="middle" font-size="11.5" fill="#1f2937">GPIO, ADC1</text>
@@ -55,7 +55,7 @@
   <text x="235.20299999999997" y="307.797" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f2937">GP1</text>
   <circle cx="490.145" cy="347.73900000000003" r="9" fill="#e5e7eb" stroke="#b8bec5"/>
   <circle cx="490.145" cy="347.73900000000003" r="4" fill="#7a5b10"/>
-  <text x="466.174" y="351.73900000000003" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">G2</text>
+  <text x="466.174" y="351.73900000000003" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">G2</text>
   <line x1="446.203" y1="347.73900000000003" x2="438.203" y2="347.73900000000003" stroke="#94a3b8"/>
   <rect x="276.203" y="336.73900000000003" width="118" height="22" rx="11" fill="#ccfbf1" stroke="#2f9e8f"/>
   <text x="335.203" y="351.73900000000003" text-anchor="middle" font-size="11.5" fill="#1f2937">GPIO, ADC2, DAC1</text>
@@ -63,7 +63,7 @@
   <text x="235.20299999999997" y="351.73900000000003" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f2937">GP2</text>
   <circle cx="490.145" cy="391.68100000000004" r="9" fill="#e5e7eb" stroke="#b8bec5"/>
   <circle cx="490.145" cy="391.68100000000004" r="4" fill="#7a5b10"/>
-  <text x="466.174" y="395.68100000000004" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">G3</text>
+  <text x="466.174" y="395.68100000000004" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">G3</text>
   <line x1="446.203" y1="391.68100000000004" x2="438.203" y2="391.68100000000004" stroke="#94a3b8"/>
   <rect x="276.203" y="380.68100000000004" width="118" height="22" rx="11" fill="#ccfbf1" stroke="#2f9e8f"/>
   <text x="335.203" y="395.68100000000004" text-anchor="middle" font-size="11.5" fill="#1f2937">GPIO, ADC3, DAC2</text>
@@ -71,7 +71,7 @@
   <text x="235.20299999999997" y="395.68100000000004" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f2937">GP3</text>
   <circle cx="490.145" cy="435.62300000000005" r="9" fill="#e5e7eb" stroke="#b8bec5"/>
   <circle cx="490.145" cy="435.62300000000005" r="4" fill="#7a5b10"/>
-  <text x="466.174" y="439.62300000000005" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">TX</text>
+  <text x="466.174" y="439.62300000000005" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">TX</text>
   <line x1="446.203" y1="435.62300000000005" x2="438.203" y2="435.62300000000005" stroke="#94a3b8"/>
   <rect x="276.203" y="424.62300000000005" width="118" height="22" rx="11" fill="#ffedd5" stroke="#e59a52"/>
   <text x="335.203" y="439.62300000000005" text-anchor="middle" font-size="11.5" fill="#1f2937">UART TX (out)</text>
@@ -79,7 +79,7 @@
   <text x="235.20299999999997" y="439.62300000000005" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f2937">UTX</text>
   <circle cx="490.145" cy="479.565" r="9" fill="#e5e7eb" stroke="#b8bec5"/>
   <circle cx="490.145" cy="479.565" r="4" fill="#7a5b10"/>
-  <text x="466.174" y="483.565" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">RX</text>
+  <text x="466.174" y="483.565" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">RX</text>
   <line x1="446.203" y1="479.565" x2="438.203" y2="479.565" stroke="#94a3b8"/>
   <rect x="276.203" y="468.565" width="118" height="22" rx="11" fill="#ffedd5" stroke="#e59a52"/>
   <text x="335.203" y="483.565" text-anchor="middle" font-size="11.5" fill="#1f2937">UART RX (in)</text>
@@ -87,19 +87,19 @@
   <text x="235.20299999999997" y="483.565" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f2937">URX</text>
   <circle cx="709.855" cy="259.855" r="9" fill="#e5e7eb" stroke="#b8bec5"/>
   <circle cx="709.855" cy="259.855" r="4" fill="#7a5b10"/>
-  <text x="733.826" y="263.855" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">SDA</text>
+  <text x="733.826" y="263.855" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">SDA</text>
   <line x1="753.797" y1="259.855" x2="761.797" y2="259.855" stroke="#94a3b8"/>
   <rect x="805.797" y="248.85500000000002" width="118" height="22" rx="11" fill="#dcfce7" stroke="#4fb879"/>
   <text x="864.797" y="263.855" text-anchor="middle" font-size="11.5" fill="#1f2937">SDA: I2C data</text>
   <circle cx="709.855" cy="303.797" r="9" fill="#e5e7eb" stroke="#b8bec5"/>
   <circle cx="709.855" cy="303.797" r="4" fill="#7a5b10"/>
-  <text x="733.826" y="307.797" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">SCL</text>
+  <text x="733.826" y="307.797" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">SCL</text>
   <line x1="753.797" y1="303.797" x2="761.797" y2="303.797" stroke="#94a3b8"/>
   <rect x="805.797" y="292.797" width="118" height="22" rx="11" fill="#dcfce7" stroke="#4fb879"/>
   <text x="864.797" y="307.797" text-anchor="middle" font-size="11.5" fill="#1f2937">SCL: I2C clock</text>
   <circle cx="709.855" cy="347.73900000000003" r="9" fill="#e5e7eb" stroke="#b8bec5"/>
   <circle cx="709.855" cy="347.73900000000003" r="4" fill="#7a5b10"/>
-  <text x="733.826" y="351.73900000000003" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">R̅</text>
+  <text x="733.826" y="351.73900000000003" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">R̅</text>
   <line x1="753.797" y1="347.73900000000003" x2="761.797" y2="347.73900000000003" stroke="#94a3b8"/>
   <rect x="805.797" y="336.73900000000003" width="118" height="22" rx="11" fill="#fef3c7" stroke="#d6a738"/>
   <text x="864.797" y="351.73900000000003" text-anchor="middle" font-size="11.5" fill="#1f2937">reset (low)</text>
@@ -107,19 +107,19 @@
   <text x="964.797" y="351.73900000000003" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f2937">RST</text>
   <circle cx="709.855" cy="391.68100000000004" r="9" fill="#e5e7eb" stroke="#b8bec5"/>
   <circle cx="709.855" cy="391.68100000000004" r="4" fill="#7a5b10"/>
-  <text x="733.826" y="395.68100000000004" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">3V</text>
+  <text x="733.826" y="395.68100000000004" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">3V</text>
   <line x1="753.797" y1="391.68100000000004" x2="761.797" y2="391.68100000000004" stroke="#94a3b8"/>
   <rect x="805.797" y="380.68100000000004" width="118" height="22" rx="11" fill="#fde2e2" stroke="#d97b7b"/>
   <text x="864.797" y="395.68100000000004" text-anchor="middle" font-size="11.5" fill="#1f2937">3.3 V out</text>
   <circle cx="709.855" cy="435.62300000000005" r="9" fill="#e5e7eb" stroke="#b8bec5"/>
   <circle cx="709.855" cy="435.62300000000005" r="4" fill="#7a5b10"/>
-  <text x="733.826" y="439.62300000000005" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">GND</text>
+  <text x="733.826" y="439.62300000000005" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">GND</text>
   <line x1="753.797" y1="435.62300000000005" x2="761.797" y2="435.62300000000005" stroke="#94a3b8"/>
   <rect x="805.797" y="424.62300000000005" width="118" height="22" rx="11" fill="#e5e7eb" stroke="#9ca3af"/>
   <text x="864.797" y="439.62300000000005" text-anchor="middle" font-size="11.5" fill="#1f2937">GND</text>
   <circle cx="709.855" cy="479.565" r="9" fill="#e5e7eb" stroke="#b8bec5"/>
   <circle cx="709.855" cy="479.565" r="4" fill="#7a5b10"/>
-  <text x="733.826" y="483.565" text-anchor="middle" font-size="11" font-weight="bold" fill="#374151">5V</text>
+  <text x="733.826" y="483.565" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">5V</text>
   <line x1="753.797" y1="479.565" x2="761.797" y2="479.565" stroke="#94a3b8"/>
   <rect x="805.797" y="468.565" width="118" height="22" rx="11" fill="#fde2e2" stroke="#d97b7b"/>
   <text x="864.797" y="483.565" text-anchor="middle" font-size="11.5" fill="#1f2937">5 V (USB VBUS)</text>
